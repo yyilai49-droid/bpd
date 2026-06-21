@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>为什么我不建议与边缘型人格障碍谈恋爱 — Jim · BSU 心理学院</title>
+<meta name="description" content="BPD患者的内心世界：'我害怕你离开，但我又想推开你'。了解边缘型人格障碍在亲密关系中的极端拉扯，以及作为伴侣你该怎么做。">
+<style>
+:root {
+  --primary: #1A2332;
+  --primary-light: #2C3E50;
+  --steel: #5D7B93;
+  --steel-light: #8BA5B5;
+  --ice: #C8D8E4;
+  --ice-light: #E4ECF2;
+  --accent: #7B9EBF;
+  --accent-light: #A8C5DA;
+  --bg: #F0F3F6;
+  --card: #FFFFFF;
+  --text: #1E2A33;
+  --text-light: #5C6E7D;
+  --text-lighter: #8E9BA9;
+  --border: #DCE3E9;
+  --shadow: 0 2px 14px rgba(26,35,50,0.05);
+  --shadow-lg: 0 8px 32px rgba(26,35,50,0.09);
+  --radius: 12px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+body {
+  font-family: Georgia, 'Noto Serif SC', 'STSong', 'Songti SC', serif;
+  background: var(--bg); color: var(--text); min-height: 100vh;
+  line-height: 1.85; font-size: 16px;
+}
+
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--steel), var(--accent), var(--ice));
+  z-index: 1000; transition: width 0.15s linear;
+}
+
+.topbar {
+  position: sticky; top: 3px; z-index: 500;
+  background: rgba(240,243,246,0.94);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); padding: 12px 0;
+}
+.topbar-inner {
+  max-width: 900px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.topbar-title { font-size: 0.88rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+.topbar-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar-nav a {
+  display: inline-block; padding: 6px 14px; border-radius: 20px;
+  font-size: 0.8rem; color: var(--text-light); text-decoration: none;
+  transition: var(--transition); white-space: nowrap;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.topbar-nav a:hover, .topbar-nav a.active { background: var(--primary); color: #fff; }
+
+.main { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(160deg, #141E2B 0%, #1A2635 30%, #1F3042 60%, #172230 100%);
+  color: #fff; border-radius: 18px; padding: 52px 48px;
+  margin: 32px 0 28px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; right: -60px; top: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(123,158,191,0.18) 0%, transparent 60%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: ''; position: absolute; left: 45%; bottom: -50px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(93,123,147,0.10) 0%, transparent 55%);
+  border-radius: 50%;
+}
+.hero * { position: relative; z-index: 1; }
+.hero .label {
+  display: inline-block; background: rgba(123,158,191,0.22);
+  color: var(--accent-light); padding: 4px 16px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 600;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  margin-bottom: 18px; letter-spacing: 0.04em;
+}
+.hero h1 { font-size: 2.1rem; font-weight: 700; line-height: 1.45; letter-spacing: 0.02em; }
+.hero h1 .hl { color: var(--accent-light); }
+.hero .subtitle { margin-top: 14px; opacity: 0.7; font-size: 1.02rem; max-width: 620px; line-height: 1.75; }
+.hero .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.hero .meta span {
+  background: rgba(255,255,255,0.10); padding: 4px 14px; border-radius: 20px;
+  font-size: 0.78rem; font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 章节 */
+.part-section {
+  background: var(--card); border-radius: 16px; padding: 38px;
+  margin-bottom: 26px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); scroll-margin-top: 56px; transition: var(--transition);
+}
+.part-section:hover { box-shadow: var(--shadow-lg); }
+.part-header {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin-bottom: 22px; padding-bottom: 18px; border-bottom: 2px solid var(--ice-light);
+}
+.part-badge {
+  width: 50px; height: 50px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 700; flex-shrink: 0;
+}
+.part-header h2 { font-size: 1.35rem; color: var(--primary); line-height: 1.4; }
+.part-header .part-num {
+  font-size: 0.78rem; color: var(--steel); font-weight: 700;
+  letter-spacing: 0.05em; display: block;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.part-section h3 {
+  font-size: 1.1rem; color: var(--primary);
+  margin: 26px 0 10px; padding-left: 14px;
+  border-left: 3px solid var(--steel);
+}
+.part-section h3:first-of-type { margin-top: 0; }
+.part-section p { margin: 10px 0; color: var(--text); text-align: justify; }
+.part-section ul, .part-section ol { margin: 10px 0; padding-left: 22px; }
+.part-section li { margin: 7px 0; color: var(--text); }
+
+/* 统计 */
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px; margin: 18px 0;
+}
+.stat-card {
+  background: var(--ice-light); border-radius: var(--radius);
+  padding: 22px 18px; text-align: center;
+  border-top: 3px solid var(--steel); transition: var(--transition);
+}
+.stat-card:nth-child(2) { border-top-color: var(--accent); }
+.stat-card:nth-child(3) { border-top-color: var(--steel-light); }
+.stat-card:nth-child(4) { border-top-color: var(--primary); }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-card .stat-num {
+  font-size: 1.8rem; font-weight: 800; color: var(--primary);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.2;
+}
+.stat-card .stat-label { font-size: 0.82rem; color: var(--text-light); margin-top: 5px; }
+.stat-card .stat-source { font-size: 0.7rem; color: var(--text-lighter); margin-top: 3px; }
+
+/* 概念卡片 */
+.concept-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px; margin: 16px 0;
+}
+.concept-card {
+  background: var(--ice-light); border-radius: var(--radius); padding: 20px;
+  border-left: 4px solid var(--steel); transition: var(--transition);
+}
+.concept-card:nth-child(2) { border-left-color: var(--accent); }
+.concept-card:nth-child(3) { border-left-color: var(--steel-light); }
+.concept-card:nth-child(4) { border-left-color: var(--primary); }
+.concept-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); background: #fff; }
+.concept-card h4 { font-size: 0.98rem; color: var(--primary); margin-bottom: 7px; }
+.concept-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; }
+.concept-card .tag {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  font-size: 0.7rem; margin-top: 8px; font-weight: 600;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--ice); color: var(--primary);
+}
+
+/* 风险卡片 (红色调点缀) */
+.risk-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px; margin: 16px 0;
+}
+.risk-card {
+  background: #FDF8F8; border-radius: var(--radius); padding: 20px;
+  border-left: 4px solid #B5655E; transition: var(--transition);
+}
+.risk-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); background: #fff; }
+.risk-card h4 { font-size: 0.98rem; color: #6B3A35; margin-bottom: 7px; }
+.risk-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; }
+
+/* 行动卡片 (蓝绿色调) */
+.action-card {
+  background: #F4F8FA; border-radius: var(--radius); padding: 24px;
+  margin: 14px 0; border-left: 4px solid #4A7C96; transition: var(--transition);
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.action-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); background: #fff; }
+.action-card .act-icon {
+  font-size: 1.8rem; flex-shrink: 0; width: 44px; text-align: center;
+}
+.action-card h4 { font-size: 1rem; color: var(--primary); margin-bottom: 6px; }
+.action-card p, .action-card li { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; }
+.action-card ul { margin-top: 6px; padding-left: 18px; }
+
+/* 引用 */
+blockquote.insight {
+  background: linear-gradient(135deg, #F4F7FA, #EDF2F6);
+  border-left: 4px solid var(--steel);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 18px 22px; margin: 18px 0;
+  color: #3D5A6E; font-style: italic;
+}
+blockquote.insight .attribution {
+  display: block; margin-top: 8px; font-size: 0.78rem;
+  font-style: normal; color: var(--text-lighter);
+}
+
+.section-divider {
+  text-align: center; margin: 10px 0; color: var(--steel-light);
+  font-size: 1rem; letter-spacing: 0.4em; opacity: 0.5;
+}
+
+/* 参考文献 */
+.ref-section {
+  background: var(--card); border-radius: 16px; padding: 36px;
+  margin-bottom: 26px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); scroll-margin-top: 56px;
+}
+.ref-section h2 {
+  font-size: 1.3rem; color: var(--primary);
+  margin-bottom: 22px; padding-bottom: 14px; border-bottom: 2px solid var(--ice-light);
+}
+.ref-item {
+  padding: 9px 0 9px 32px; text-indent: -32px;
+  font-size: 0.85rem; color: var(--text-light); line-height: 1.7;
+  border-bottom: 1px dotted var(--border);
+}
+.ref-item:last-child { border-bottom: none; }
+.ref-num { color: var(--steel); font-weight: 700; margin-right: 5px; }
+
+/* 页脚 */
+.site-footer {
+  background: linear-gradient(160deg, #141E2B, #1A2635, #172230);
+  color: rgba(255,255,255,0.75); border-radius: 16px;
+  padding: 34px 36px; margin-bottom: 24px; text-align: center;
+}
+.site-footer .footer-name { font-size: 1.15rem; font-weight: 700; color: #fff; }
+.site-footer .footer-affiliation { font-size: 0.85rem; margin-top: 4px; color: var(--accent-light); }
+.site-footer .footer-links {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 14px;
+}
+.site-footer .footer-links a {
+  color: rgba(255,255,255,0.7); text-decoration: none;
+  font-size: 0.82rem; transition: var(--transition);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.site-footer .footer-links a:hover { color: var(--accent-light); }
+.site-footer .footer-disclaimer {
+  font-size: 0.72rem; margin-top: 18px; color: rgba(255,255,255,0.4);
+  line-height: 1.6; max-width: 560px; margin-left: auto; margin-right: auto;
+}
+
+.back-to-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--steel); color: #fff; border: none;
+  font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(93,123,147,0.35);
+  opacity: 0; transform: translateY(20px); transition: var(--transition); z-index: 500;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+.back-to-top:hover { background: var(--primary); transform: translateY(-2px); }
+
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+  .hero { padding: 28px 18px; }
+  .hero h1 { font-size: 1.5rem; }
+  .part-section { padding: 22px 16px; }
+  .concept-grid, .risk-grid { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .site-footer { padding: 22px 18px; }
+  .action-card { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.3rem; }
+}
+@media print {
+  .topbar, .back-to-top, .reading-progress { display: none !important; }
+  body { background: #fff; font-size: 12pt; }
+  .part-section, .ref-section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-title">❄️ 为什么我不建议与 BPD 谈恋爱</span>
+    <nav class="topbar-nav">
+      <a href="#part1">一 · 内心世界</a>
+      <a href="#part2">二 · 极端拉扯</a>
+      <a href="#part3">三 · 你该怎么做</a>
+      <a href="#part4">四 · 参考文献</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+
+  <section class="hero">
+    <div class="label">❄️ 心理健康科普</div>
+    <h1>为什么我不建议与<span class="hl">边缘型人格障碍</span>谈恋爱</h1>
+    <p class="subtitle">
+      "我害怕你离开，但我又想推开你"——这是一个 BPD 患者内心最真实的写照。这篇文章不是对 BPD 患者的审判，而是一份给潜在伴侣的清醒指南。
+    </p>
+    <div class="meta">
+      <span>📊 基于 DSM-5-TR 及最新研究</span>
+      <span>⏱️ 阅读约 16 分钟</span>
+      <span>🎯 面向 BPD 潜在伴侣</span>
+      <span>📅 2026 年 6 月</span>
+    </div>
+  </section>
+
+  <!-- ====== 第一部分 ====== -->
+  <section class="part-section" id="part1">
+    <div class="part-header">
+      <div class="part-badge">一</div>
+      <div>
+        <span class="part-num">PART 1</span>
+        <h2>"我害怕你离开，但我又想推开你"——BPD 患者的内心世界</h2>
+      </div>
+    </div>
+
+    <h3>什么是边缘型人格障碍？</h3>
+    <p>
+      边缘型人格障碍（Borderline Personality Disorder, BPD）是一种以<b>人际关系、自我形象和情感的不稳定</b>以及<b>显著的冲动性</b>为特征的人格障碍。根据 DSM-5-TR，诊断需要符合九条标准中的至少五条。BPD 在一般人群中的终生患病率约为 <b>1.6-5.9%</b>（APA, 2022），在精神科门诊患者中约占 10%，在住院患者中约占 20%。
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">1.6-5.9%</div>
+        <div class="stat-label">一般人群终生患病率</div>
+        <div class="stat-source">DSM-5-TR, 2022</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">~75%</div>
+        <div class="stat-label">BPD 患者为女性</div>
+        <div class="stat-source">APA, 2022</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">~70%</div>
+        <div class="stat-label">报告童年虐待史</div>
+        <div class="stat-source">Zanarini et al., 2002</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">~10%</div>
+        <div class="stat-label">终身自杀死亡率</div>
+        <div class="stat-source">Paris, 2019</div>
+      </div>
+    </div>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>BPD 的核心症状：用 DSM-5-TR 九条标准透视内心</h3>
+    <p>要理解 BPD 患者的行为，首先需要理解他们的<b>主观体验</b>。以下九条诊断标准，每一条背后都有一个挣扎的内心世界：</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>😰 疯狂的 abandonment 恐惧</h4>
+        <p><b>"你不要走——不，你没有要走？那你一定是骗我。"</b> BPD 患者对被抛弃有极端的敏感性。即使是一个延迟回复的短信、一个稍微冷淡的语气，都可能被体验为"ta 要离开我了"。这种恐惧如此强烈，以至于他们会<b>抢先推开对方</b>——在被抛弃之前，先抛弃对方。</p>
+        <span class="tag">被抛弃恐惧</span>
+      </div>
+      <div class="concept-card">
+        <h4>🎢 人际关系过山车</h4>
+        <p>在"理想化"和"贬低"之间极端摆荡——这就是所谓的<b>"分裂"（splitting）</b>。刚认识时，你可能是"世界上最好的人"；一旦出现失望或冲突，你就会变成"最糟糕的人"。这种切换可能在几分钟内完成——而且患者主观上确实体验为"完全不同的感受"，而非策略性的操控。</p>
+        <span class="tag">理想化与贬低</span>
+      </div>
+      <div class="concept-card">
+        <h4>🪞 不确定"我是谁"</h4>
+        <p>BPD 患者经常体验到一种<b>深刻而不稳定的自我感</b>。他们可能会频繁更换职业方向、价值观、朋友圈、甚至性取向——因为他们一直在试图"找到自己"，却永远不确定哪一个才是真正的自己。这种身份紊乱使他们在亲密关系中格外脆弱：<b>他们可能通过模仿伴侣来填补自我感的空白。</b></p>
+        <span class="tag">身份紊乱</span>
+      </div>
+      <div class="concept-card">
+        <h4>💥 情绪风暴</h4>
+        <p>BPD 患者的情绪反应<b>强度极高、持续时间长、且回归基线缓慢</b>。一件小事可能触发数小时的愤怒或绝望。他们的情绪系统就像一辆<b>油门踩到底但几乎没有刹车</b>的赛车。这不是"作"——这是一种真实的、令患者自己也痛苦不堪的情绪失调。</p>
+        <span class="tag">情绪失调</span>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>⚠️ 冲动与自伤</h4>
+        <p>DSM-5-TR 将自伤和自杀行为列为 BPD 的诊断标准之一。约 <b>60-80%</b> 的 BPD 患者有过非自杀性自伤（NSSI）行为——割伤、烧灼、撞头等。这些行为通常<b>不是为了引起注意</b>，而是一种<b>情绪调节策略</b>：当内心的情绪痛苦到了无法承受的程度时，身体的疼痛反而提供了一种"释放"和"回归现实"的感觉。</p>
+        <span class="tag">自伤行为</span>
+      </div>
+      <div class="concept-card">
+        <h4>🌪️ 慢性空虚感</h4>
+        <p>BPD 患者经常描述一种<b>"内心有一个洞"的感觉</b>——一种持续存在的、令人窒息的空虚。这种空虚感驱使他们不断地寻求外部刺激——无论是通过关系、购物、进食、物质使用还是自伤——来试图"填补"这个洞。但这种填补从来不会持久。</p>
+        <span class="tag">空虚感</span>
+      </div>
+      <div class="concept-card">
+        <h4>😡 愤怒控制困难</h4>
+        <p>BPD 患者的愤怒来得快、强度大、消退慢。他们可能在几分钟内从平静转变为暴怒——而事后又陷入深深的内疚和羞耻中。在亲密关系中，这种愤怒最常表现为<b>言语攻击、摔东西、威胁分手或自伤</b>——而伴侣往往完全不知道自己做"错"了什么。</p>
+        <span class="tag">愤怒失控</span>
+      </div>
+      <div class="concept-card">
+        <h4>🌀 短暂的解离或偏执</h4>
+        <p>在极端应激下，BPD 患者可能体验到<b>解离症状</b>（感觉自己不真实、周围世界不真实）或<b>短暂的偏执观念</b>（坚信伴侣在欺骗自己、同事在背后议论自己）。这些通常是压力引发的、短暂的——但在发生的当下，对患者和伴侣来说都是极为令人恐惧的体验。</p>
+        <span class="tag">应激性解离</span>
+      </div>
+    </div>
+
+    <h3>BPD 的成因：为什么他们会变成这样？</h3>
+    <p>
+      BPD 的病因是<b>生物-心理-社会因素</b>复杂交互的结果。理解其成因不是为了"开脱"BPD 患者的行为，而是为了理解：<b>他们不是在故意伤害你——他们是在用童年学会的唯一方式应对这个世界。</b>
+    </p>
+    <ul>
+      <li><strong>遗传因素：</strong>双生子研究估计 BPD 的遗传度约为 <b>40-60%</b>（Distel et al., 2008）。一级亲属中 BPD 的患病率显著升高。</li>
+      <li><strong>童年创伤：</strong>约 <b>70%</b> 的 BPD 患者报告童年期遭受了性虐待、躯体虐待或严重的情感忽视（Zanarini et al., 2002）。童年创伤与 BPD 的关联在所有人格障碍中是最强的之一。</li>
+      <li><strong>无效化环境（Invalidating Environment）：</strong>Marsha Linehan 的生物社会理论指出，BPD 源于<b>情绪脆弱性</b>（生物基础）与<b>无效化环境</b>（照顾者反复否定、忽视或惩罚孩子的情绪表达）之间的交互。一个孩子反复被告知"你不应该这样感觉""你反应过度了""你只是在闹"——最终，他们从未学会如何识别、信任和调节自己的情绪。</li>
+      <li><strong>神经生物学：</strong>fMRI 研究发现 BPD 患者存在<b>前额叶-杏仁核环路</b>的功能异常——前额叶对杏仁核的"自上而下"抑制减弱，导致情绪反应过度而难以调节（Schulze et al., 2016）。海马体和杏仁核的体积减小也被反复报告。</li>
+    </ul>
+
+    <blockquote class="insight">
+      BPD 患者不是"坏人"。他们通常是<b>在童年期经历了严重创伤和情感忽视的幸存者</b>——他们从未被教会如何信任自己的感受、如何健康地表达需求、如何在不伤害自己和他人的情况下管理情绪。理解这一点很重要——但这不意味着你必须成为他们康复过程中承受伤害的一方。
+      <span class="attribution">——基于 Marsha Linehan 的 BPD 生物社会理论</span>
+    </blockquote>
+  </section>
+
+  <!-- ====== 第二部分 ====== -->
+  <section class="part-section" id="part2">
+    <div class="part-header">
+      <div class="part-badge">二</div>
+      <div>
+        <span class="part-num">PART 2</span>
+        <h2>亲密关系中的极端拉扯：BPD 的心理机制<br>身为伴侣或恋人，你可能会面对什么？</h2>
+      </div>
+    </div>
+
+    <h3>BPD 在亲密关系中的核心心理机制</h3>
+    <p>
+      BPD 在亲密关系中的极端行为不是随机的——它们遵循一套<b>可以理解的心理逻辑</b>。以下是三个核心机制：
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>🔄 分裂（Splitting）——"非黑即白"的思维</h4>
+        <p>在 BPD 的世界里，没有灰色地带。一个人要么是"完美的拯救者"，要么是"彻底的背叛者"。当伴侣满足他们的需求时，他们被理想化；当伴侣有任何让他们失望的迹象时，这个人在他们眼中就<b>瞬间变成了"敌人"</b>。这不是故意的操控——他们在那个瞬间<b>确实感受不到</b>对方的任何正面特质。这种心理防御机制源于童年：当一个孩子无法同时整合"好妈妈"和"坏妈妈"的体验时，他只能将两者分裂开来。</p>
+        <span class="tag">原始防御机制 · Kernberg</span>
+      </div>
+      <div class="concept-card">
+        <h4>🪝 投射性认同（Projective Identification）</h4>
+        <p>这是一种复杂而强大的无意识过程：BPD 患者将自己无法承受的负面情绪（如愤怒、恐惧、羞耻）<b>投射</b>到伴侣身上，然后<b>无意识地诱导</b>伴侣表现出这些情绪。举例：患者可能反复指责伴侣"你不关心我"、"你根本不爱我"——起初伴侣会否认，但经过数月的反复指责和试探，<b>伴侣可能真的开始感到疲惫和疏远</b>——这又"证实"了患者的恐惧。这是一个自我实现的预言。</p>
+        <span class="tag">客体关系理论 · Klein/Bion</span>
+      </div>
+      <div class="concept-card">
+        <h4>💔 遗弃-吞没两难</h4>
+        <p>BPD 患者处于一个<b>无解的困境</b>中：既极度恐惧被抛弃（所以拼命抓住伴侣），又极度恐惧被吞没（所以推开伴侣）。当伴侣靠得太近，他们感到窒息——失去了自己本就不稳固的自我边界；当伴侣稍微退后，他们又感到被抛弃——触发了最深层的恐惧。这种<b>"靠近-推开"的循环</b>是 BPD 亲密关系最典型的特征。</p>
+        <span class="tag">依恋困境</span>
+      </div>
+    </div>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>作为 BPD 患者的伴侣，你可能面临的具体风险</h3>
+    <p>
+      以下内容可能令人不适，但它基于大量临床文献和 BPD 伴侣的第一人称报告。请以一种<b>清醒而不恐慌</b>的心态阅读。
+    </p>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <h4>🎢 情感耗竭：你在关系中不断"被抽干"</h4>
+        <p>BPD 伴侣的关系是<b>高强度、高波动、高需求</b>的。你可能会发现自己每天要花数小时在安慰、争吵、解释和道歉中。即使你给了对方"你想要的"——ta 可能仍然不满足。即使你付出了你的全部——ta 可能仍然指责你"不够爱"。久而久之，你开始感到疲惫、麻木，甚至开始怀疑自己是不是真的"不够好"。</p>
+      </div>
+      <div class="risk-card">
+        <h4>🪞 自我认知的扭曲：你开始质疑自己的现实感</h4>
+        <p>由于 BPD 患者对现实的感知可能因情绪状态而急剧变化，你可能会被拖入一种<b>"煤气灯"般的体验</b>——对方坚信你做了某事（即使你没做），对方坚持你说了某句话（即使你没说）。经过反复的质疑和辩护，你可能开始不确定自己到底有没有做错——<b>"也许我真的是不够关心ta？也许我确实在冷落ta？"</b></p>
+      </div>
+      <div class="risk-card">
+        <h4>💥 被指责为"虐待者"：角色的颠倒</h4>
+        <p>由于"分裂"机制，BPD 患者可能在冲突中将你视为<b>"施害者"</b>。即使你只是说出自己的需求、设定了一个合理的边界——也可能被解读为"你不在乎我""你在伤害我""你在抛弃我"。你可能在尽力帮助对方，却被对方——甚至对方的朋友和家人——指责为"冷漠""自私"甚至"虐待"。</p>
+      </div>
+      <div class="risk-card">
+        <h4>⚠️ 自伤或自杀威胁：情感绑架的最高形式</h4>
+        <p>在激烈的冲突中，BPD 患者可能以<b>自伤或自杀</b>作为威胁——"如果你离开我，我就去死"。这种行为通常不是有意识的操控，而是极度痛苦下的绝望表达。但它造成的效果是相同的：你被困住了。你不敢离开，因为你害怕你的离开会直接导致一个人的死亡。这种负担是任何伴侣都不应该独自承担的。</p>
+      </div>
+    </div>
+
+    <blockquote class="insight">
+      这不是一篇"仇恨 BPD 患者"的文章。BPD 患者自己也在承受巨大的痛苦——他们的自伤率、自杀率和主观痛苦程度在所有精神障碍中都属于最高等级。但理解他们的痛苦，与<b>保护你自己免受伤害</b>，这两件事并不矛盾。你可以共情一个人，同时不选择与他进入一段亲密关系。你可以希望一个人康复，同时不让自己成为他康复路上的牺牲品。
+    </blockquote>
+  </section>
+
+  <!-- ====== 第三部分 ====== -->
+  <section class="part-section" id="part3">
+    <div class="part-header">
+      <div class="part-badge">三</div>
+      <div>
+        <span class="part-num">PART 3</span>
+        <h2>如果你正处在这样一段亲密关系中，你该怎么做？</h2>
+      </div>
+    </div>
+
+    <h3>第一步：诚实面对——你真的适合这段关系吗？</h3>
+    <p>
+      在决定"如何与 BPD 伴侣继续"之前，请首先诚实地回答以下问题。这些问题没有"正确"答案——但它们能帮助你做出清醒的决定：
+    </p>
+    <ul>
+      <li>你的伴侣是否承认自己有 BPD 或正在接受治疗？如果ta完全否认问题，这段关系的前景将极为困难。</li>
+      <li>你是否拥有<b>强大的自我边界</b>和<b>情绪调节能力</b>？你是否能够在一个人的情绪风暴中保持冷静而不被卷入？</li>
+      <li>你是否有一个<b>强大的外部支持系统</b>——朋友、家人、你自己的心理咨询师——可以在你需要时支撑你？</li>
+      <li>你是否能够接受这样一个事实：即使你做了所有"正确"的事情，这段关系仍然可能无果而终？</li>
+      <li>这段关系对你的<b>心理健康、工作、财务和社会关系</b>造成了多大的实际损害？</li>
+    </ul>
+
+    <div class="section-divider">◆ ◆ ◆</div>
+
+    <h3>第二步：根据你的处境采取行动</h3>
+
+    <div class="action-card">
+      <div class="act-icon">🛡️</div>
+      <div>
+        <h4>如果你决定继续这段关系——你需要建立钢铁般的边界</h4>
+        <ul>
+          <li><b>学习并实践"坚定而温和"的边界设定：</b>"我爱你，但我不能接受你对我大喊大叫。我需要你现在停下来——否则我会离开房间，等你冷静后我们再谈。"设定边界不是在惩罚对方——你在保护你们两个人。</li>
+          <li><b>不要接受自伤/自杀威胁作为沟通方式：</b>如果你的伴侣以自伤或自杀威胁你，<b>不要自己处理</b>——立即联系ta的治疗师、家人或拨打危机干预热线（12320-5）。你是一个伴侣，不是一个急诊室。</li>
+          <li><b>寻求你自己的心理咨询：</b>与 BPD 患者维持亲密关系是<b>极度消耗的</b>。你自己的治疗师可以帮助你保持边界、处理内疚感、并定期检查你的心理健康状态。</li>
+          <li><b>鼓励（但不强迫）对方接受专业的 BPD 治疗：</b>目前对 BPD 最有效的循证治疗是<b>辩证行为治疗（DBT）</b>（Linehan, 1993）和<b>心智化治疗（MBT）</b>（Bateman & Fonagy, 2006）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="act-icon">🚪</div>
+      <div>
+        <h4>如果你已经尝试了一切，但关系仍在不断伤害你——离开可以是一个正当的选择</h4>
+        <ul>
+          <li><b>你不需要任何人的许可来结束一段伤害你的关系。</b>你不需要等到对方"承认"ta伤害了你。你不需要等到所有人都同意你的决定。如果你的心理健康正在被这段关系侵蚀，<b>离开是你的权利。</b></li>
+          <li><b>安全第一：</b>如果你担心对方在分手后可能伤害自己或你，请制定一个<b>安全的分手计划</b>。告知值得信赖的朋友，确保第三方在场（或在公共场所），提前准备好你需要拿走的东西。</li>
+          <li><b>分手后：坚定地切断联系（No Contact）——至少一段时间。</b>BPD 患者可能在分手后反复联系你——愤怒的指责、绝望的哀求、自伤的威胁、或突然的"醒悟"和承诺。任何回应都会延续这段关系的创伤循环。这不是残忍——这是<b>在为自己创造一个愈合的空间。</b></li>
+          <li><b>处理你的内疚感：</b>你可能会感到强烈的内疚——"ta需要我""没有我ta会死""我是一个坏人"。请提醒自己：<b>你对自己生命的责任，优先于你对任何人生命的责任。</b>你不是专业心理治疗师，你无法"修复"另一个人，你也不应该成为另一个人的情绪"人质"。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="act-icon">💡</div>
+      <div>
+        <h4>一个重要的视角：BPD 是可以改善的——但改善的责任在患者自己身上</h4>
+        <ul>
+          <li>长期的 DBT 或 MBT 治疗可以显著改善 BPD 的症状。Zanarini 等人（2006）的 10 年随访研究发现，约 <b>50%</b> 的 BPD 患者在 2 年后达到缓解，约 <b>85%</b> 在 10 年后达到缓解。康复是可能的。</li>
+          <li>但关键是：<b>康复的动力必须来自患者自己。</b>你无法通过"更爱ta""更忍耐""更理解ta"来治愈ta的 BPD。这不是爱的能力问题——这是治疗的性质决定的。</li>
+          <li>你可以选择等待一个人完成他们的治疗之路——但<b>你不需要在等待的过程中承受伤害。</b>如果你的伴侣正在接受治疗并显示出真实、持续的改善——那是值得鼓励的。但"承诺去治疗"与"实际投入治疗"之间有巨大的距离。</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote class="insight">
+      边缘型人格障碍不是任何人的错——但它也不是任何其他人在一段关系中必须忍受伤害的理由。你可以对 BPD 患者怀有深刻的理解和同情，同时仍然选择保护自己的情感和心理健康。这两者并不矛盾。它们是同一枚硬币的两面——一面是共情，另一面是自我保护的智慧。
+      <span class="attribution">——基于多位 BPD 幸存者伴侣的第一人称叙述与临床共识</span>
+    </blockquote>
+  </section>
+
+  <!-- ====== 参考文献 ====== -->
+  <section class="ref-section" id="part4">
+    <h2>📚 参考文献与推荐阅读</h2>
+    <div class="ref-item"><span class="ref-num">[1]</span> American Psychiatric Association. (2022). <em>Diagnostic and Statistical Manual of Mental Disorders</em> (5th ed., text rev.). APA Publishing.</div>
+    <div class="ref-item"><span class="ref-num">[2]</span> Linehan, M. M. (1993). <em>Cognitive-Behavioral Treatment of Borderline Personality Disorder</em>. Guilford Press.</div>
+    <div class="ref-item"><span class="ref-num">[3]</span> Zanarini, M. C., Frankenburg, F. R., Reich, D. B., & Fitzmaurice, G. (2006). The 10-year course of BPD. <em>American Journal of Psychiatry</em>, 163(5), 827-832.</div>
+    <div class="ref-item"><span class="ref-num">[4]</span> Distel, M. A., Trull, T. J., Derom, C. A., et al. (2008). Heritability of borderline personality disorder features is similar across three countries. <em>Psychological Medicine</em>, 38(9), 1219-1229.</div>
+    <div class="ref-item"><span class="ref-num">[5]</span> Schulze, L., Schmahl, C., & Niedtfeld, I. (2016). Neural correlates of disturbed emotion processing in borderline personality disorder. <em>Current Psychiatry Reports</em>, 18(1), 6.</div>
+    <div class="ref-item"><span class="ref-num">[6]</span> Bateman, A., & Fonagy, P. (2006). <em>Mentalization-Based Treatment for Borderline Personality Disorder</em>. Oxford University Press.</div>
+    <div class="ref-item"><span class="ref-num">[7]</span> Paris, J. (2019). Suicidality in borderline personality disorder. <em>Medicina</em>, 55(6), 223.</div>
+    <div class="ref-item"><span class="ref-num">[8]</span> Kernberg, O. F. (1975). <em>Borderline Conditions and Pathological Narcissism</em>. Jason Aronson.</div>
+
+    <h3 style="margin-top:22px;">推荐大众读物</h3>
+    <div class="ref-item"><span class="ref-num">[9]</span> Mason, P. T., & Kreger, R. (2020). <em>Stop Walking on Eggshells: Taking Your Life Back When Someone You Care About Has Borderline Personality Disorder</em> (3rd ed.). New Harbinger.</div>
+    <div class="ref-item"><span class="ref-num">[10]</span> Linehan, M. M. (2020). <em>Building a Life Worth Living: A Memoir</em>. Random House.</div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="footer-name">Jim · BSU 心理学院</div>
+    <div class="footer-affiliation">为什么我不建议与边缘型人格障碍谈恋爱</div>
+    <div class="footer-links">
+      <a href="mailto:yyilai49@gmail.com">📧 yyilai49@gmail.com</a>
+      <a href="https://github.com/yyilai49-droid" target="_blank" rel="noopener">🐙 github.com/yyilai49-droid</a>
+      <a href="https://yyilai49-droid.github.io/bpd/" target="_blank" rel="noopener">🔗 yyilai49-droid.github.io/bpd/</a>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>免责声明：</strong>本站内容仅供教育和科普目的，不构成医疗建议、诊断或治疗推荐。如果你正在经历心理困扰或关系危机，请寻求合格精神科医生或心理治疗师的专业帮助。如果你正在经历自杀危机，请拨打全国心理援助热线 12320-5 或前往最近医院的急诊科。<br>
+      © 2026 Jim. 本页面以 CC BY-NC 4.0 协议共享——欢迎署名转载，但不用于商业目的。
+    </div>
+  </footer>
+
+</main>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+(function(){
+  var bar = document.getElementById('readingProgress');
+  window.addEventListener('scroll', function(){
+    var p = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = p > 0 ? Math.min((window.scrollY / p) * 100, 100) + '%' : '0%';
+  }, { passive: true });
+})();
+(function(){
+  var btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('visible', window.scrollY > 500);
+  }, { passive: true });
+})();
+(function(){
+  var links = document.querySelectorAll('.topbar-nav a');
+  var sections = [];
+  links.forEach(function(l){
+    var id = (l.getAttribute('href') || '').slice(1);
+    var s = document.getElementById(id);
+    if (s) sections.push({l: l, s: s});
+  });
+  window.addEventListener('scroll', function(){
+    var curr = '', min = Infinity;
+    sections.forEach(function(item){
+      var d = Math.abs(item.s.getBoundingClientRect().top - 100);
+      if (d < min) { min = d; curr = item.s.id; }
+    });
+    links.forEach(function(l){
+      l.classList.toggle('active', l.getAttribute('href') === '#' + curr);
+    });
+  }, { passive: true });
+})();
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var t = document.querySelector(this.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+
+</body>
+</html>
